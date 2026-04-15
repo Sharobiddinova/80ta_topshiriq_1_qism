@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - MetaMask Localhost Connect</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+    }
+    .card {
+      width: min(720px, 92vw);
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+      padding: 24px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: #0ea5e9;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    pre {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>2-topshiriq: Localhostni MetaMaskga ulash</h1>
+    <button id="connectBtn">MetaMask + Localhost ulash</button>
+    <pre id="output">Natija shu yerda chiqadi...</pre>
+  </div>
+
+  <script>
+    const output = document.getElementById("output");
+    const localhostNetwork = {
+      chainId: "0x7A69",
+      chainName: "Hardhat Localhost",
+      rpcUrls: ["http://127.0.0.1:8545"],
+      nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 }
+    };
+
+    function print(message) {
+      output.textContent = message;
+    }
+
+    async function connectMetaMaskToLocalhost() {
+      if (!window.ethereum) {
+        print("Xatolik: MetaMask topilmadi. Brauzerga extension ornating.");
+        return;
+      }
+
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        const account = accounts[0];
+
+        try {
+          await window.ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: localhostNetwork.chainId }]
+          });
+        } catch (switchError) {
+          if (switchError.code === 4902) {
+            await window.ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [localhostNetwork]
+            });
+          } else {
+            throw switchError;
+          }
+        }
+
+        const currentChain = await window.ethereum.request({ method: "eth_chainId" });
+        print("Muvaffaqiyatli ulandi.\nAccount: " + account + "\nChain ID: " + currentChain);
+      } catch (error) {
+        print("Ulanishda xatolik: " + (error.message || error));
+      }
+    }
+
+    document.getElementById("connectBtn").addEventListener("click", connectMetaMaskToLocalhost);
+  </script>
+</body>
+</html>

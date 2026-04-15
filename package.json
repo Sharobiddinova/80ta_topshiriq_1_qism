@@ -1,0 +1,36 @@
+{
+  "name": "80ta-topshiriq-(1-qism)",
+  "version": "1.0.0",
+  "description": "Bu loyiha siz soragan 8 ta topshiriqni alohida fayllarda bajarilgan holda tayyorlaydi.",
+  "main": "index.js",
+  "scripts": {
+    "task3": "node 3_load_abi.js",
+    "task4": "node 4_create_contract_object.js",
+    "task5": "node 5_call_view_function.js",
+    "task6": "node 6_send_transaction.js",
+    "task7": "node 7_error_handling.js",
+    "task8": "node 8_gas_settings.js",
+    "deploy:local": "npx hardhat ignition deploy ignition/modules/SimpleStorage.ts --network localhost",
+    "check": "node --check 3_load_abi.js && node --check 4_create_contract_object.js && node --check 5_call_view_function.js && node --check 6_send_transaction.js && node --check 7_error_handling.js && node --check 8_gas_settings.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "web3": "^4.16.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.1",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.3",
+    "@types/node": "^22.19.17",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.3.0",
+    "typescript": "~5.8.0",
+    "viem": "^2.47.18"
+  },
+  "directories": {
+    "test": "test"
+  }
+}
